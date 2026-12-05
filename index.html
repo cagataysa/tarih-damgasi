@@ -62,6 +62,9 @@ button{cursor:pointer}
 .cam-msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;color:var(--muted)}
 .cam-msg p{margin:0;max-width:32ch}
 
+.modes{grid-column:1/-1;display:flex;justify-content:center;gap:22px;margin-bottom:14px}
+.modes button{background:none;border:0;padding:6px 4px;font:700 13px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.modes button[aria-pressed="true"]{color:var(--accent)}
 .bottom{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
   padding:16px max(24px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 18px) max(24px,env(safe-area-inset-left,0px))}
 .bottom .round:first-child{justify-self:start} .bottom .round:last-child{justify-self:end}
@@ -160,6 +163,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
   </section>
 
   <footer class="bottom">
+    <div class="modes" role="group"><button type="button" id="modeSaha" data-i18n="modeSite">Saha</button><button type="button" id="modeHikaye" data-i18n="modeStory">Hikaye</button></div>
     <label class="round" for="pick" data-i18n-aria="pickGallery">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.6"/></svg>
     </label>
@@ -215,6 +219,12 @@ input[type=range]{width:100%;accent-color:var(--accent)}
       <label class="field"><span class="lbl" data-i18n="titleTr">Ünvan (Türkçe)</span><input type="text" id="kUnvan" maxlength="60" autocomplete="off" data-i18n-ph="titleTrPh"></label>
       <label class="field"><span class="lbl" data-i18n="titleEn">Ünvan (İngilizce)</span><input type="text" id="kUnvanEn" maxlength="60" autocomplete="off" data-i18n-ph="titleEnPh"></label>
     </div>
+    <div class="group" id="storyGroup">
+      <div><b data-i18n="storyTitle">Hikaye modu</b><br><span class="hint" data-i18n="storyHint"></span></div>
+      <label class="field"><span class="lbl" data-i18n="place">Yer adı</span><input type="text" id="yer" maxlength="40" autocomplete="off" data-i18n-ph="placePh"></label>
+      <div class="logo-row"><button class="btn small" id="findPlace" type="button" data-i18n="findPlace">Konumdan bul</button><span class="hint" id="placeMsg"></span></div>
+      <label class="switch"><span><b data-i18n="storyDate">Tarihi de yaz</b><br><span class="hint" data-i18n="storyDateHint"></span></span><input type="checkbox" id="hTarih"></label>
+    </div>
     <div class="group">
       <label class="switch"><span><b data-i18n="verifyOn">Doğrulama kodu</b><br><span class="hint" data-i18n="verifyHint"></span></span><input type="checkbox" id="dogrula" checked></label>
       <button class="btn" id="openVerify" type="button" data-i18n="verifyOpen">Fotoğraf doğrula</button>
@@ -264,6 +274,9 @@ const toLocal = d => `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())
 /* ---------- Dil ---------- */
 const I18N = {
   tr: {
+    modeSite:'Saha', modeStory:'Hikaye', storyTitle:'Hikaye modu', storyHint:'Hikaye modunda fotoğrafa yalnızca yer adı ve koordinattan oluşan sade, çerçeveli bir etiket basılır.',
+    place:'Yer adı', placePh:'ör. Seyhan Barajı', findPlace:'Konumdan bul', finding:'Aranıyor…', placeNoGps:'Önce konum alınmalı.', placeFail:'Yer adı bulunamadı, elle yaz.', placeFound:'Bulundu, istersen düzenle.',
+    storyDate:'Tarihi de yaz', storyDateHint:'Etiketin altına tarih ekler', storyPill:'Hikaye modu',
     personOn:'İsim ve ünvanı yaz', personHint:'Fotoğrafı çekenin adı ve ünvanı proje bilgisinin altına eklenir', personName:'Ad Soyad',
     titleTr:'Ünvan (Türkçe)', titleEn:'Ünvan (İngilizce)', titleTrPh:'ör. Teknik Ofis Mühendisi', titleEnPh:'ör. Technical Office Engineer',
     personPos:'Yeri', posProject:'Proje kutusu', posDate:'Tarih kutusu',
@@ -297,6 +310,9 @@ const I18N = {
     downloaded:'İndirildi. Olmadıysa fotoğrafa basılı tutup kaydet.', N:'K', S:'G', E:'D', W:'B'
   },
   en: {
+    modeSite:'Site', modeStory:'Story', storyTitle:'Story mode', storyHint:'In story mode only a clean, framed label with the place name and coordinates is stamped.',
+    place:'Place name', placePh:'e.g. Seyhan Dam', findPlace:'Find from location', finding:'Searching…', placeNoGps:'Location is needed first.', placeFail:'No place name found, type it in.', placeFound:'Found, edit it if you like.',
+    storyDate:'Add date', storyDateHint:'Adds the date under the label', storyPill:'Story mode',
     personOn:'Show name and title', personHint:'Adds the photographer’s name and title under the project details', personName:'Full name',
     titleTr:'Title (Turkish)', titleEn:'Title (English)', titleTrPh:'e.g. Teknik Ofis Mühendisi', titleEnPh:'e.g. Technical Office Engineer',
     personPos:'Position', posProject:'Project box', posDate:'Date box',
@@ -352,7 +368,7 @@ const DEFAULT_PROJECTS = [
   { id:'w3', kod:'Adana-TERRP-W3', ad:'Pozantı-Akçatekir Kanalizasyon ve İçme Suyu Şebekesi Yapım İşi', adEn:'Pozantı – Akçatekir Sewerage and Water Supply Network Construction Works' },
   { id:'w4', kod:'Adana-TERRP-W4', ad:'Adana Merkez Yağmur Suyu Yapım İşi', adEn:'Adana Central Stormwater Works' }
 ];
-const S = { not:'', gps:true, stil:'serit', konum:'sag', boyut:1, tamAd:false, projects:null, active:null, duzen:'kucuk', logoYer:'sagust', ad:'', unvan:'', unvanEn:'', kisiAcik:false, kisiYer:'proje', dogrula:true };
+const S = { not:'', gps:true, stil:'serit', konum:'sag', boyut:1, tamAd:false, projects:null, active:null, duzen:'kucuk', logoYer:'sagust', ad:'', unvan:'', unvanEn:'', kisiAcik:false, kisiYer:'proje', dogrula:true, mod:'saha', yer:'', hTarih:false };
 try { Object.assign(S, JSON.parse(localStorage.getItem('damga') || '{}')); } catch(e) {}
 if (!Array.isArray(S.projects)){
   S.projects = DEFAULT_PROJECTS.map(p => ({ ...p }));
@@ -375,6 +391,9 @@ $('kAd').value = S.ad; $('kUnvan').value = S.unvan; $('kUnvanEn').value = S.unva
 $('kisiAcik').checked = S.kisiAcik; $('dogrula').checked = S.dogrula;
 [['kAd','ad'],['kUnvan','unvan'],['kUnvanEn','unvanEn']].forEach(([id, k]) => $(id).addEventListener('input', () => { S[k] = $(id).value; save(); drawOverlay(); }));
 ['kisiAcik','dogrula'].forEach(k => $(k).addEventListener('change', () => { S[k] = $(k).checked; save(); drawOverlay(); }));
+$('yer').value = S.yer; $('hTarih').checked = S.hTarih;
+$('yer').addEventListener('input', () => { S.yer = $('yer').value; save(); renderPill(); drawOverlay(); });
+$('hTarih').addEventListener('change', () => { S.hTarih = $('hTarih').checked; save(); drawOverlay(); });
 const personText = () => { const u = ((LANG === 'en' ? (S.unvanEn || S.unvan) : (S.unvan || S.unvanEn)) || '').trim(); return [(S.ad || '').trim(), u].filter(Boolean).join(' · '); };
 $('tamAd').addEventListener('change', () => { S.tamAd = $('tamAd').checked; save(); drawOverlay(); });
 
@@ -387,6 +406,7 @@ function logoFor(p){
   return im.complete && im.naturalWidth ? im : null;
 }
 function renderPill(){
+  if (S.mod === 'hikaye'){ $('projPillTxt').textContent = S.yer.trim() || t('storyPill'); $('projPill').classList.remove('empty'); return; }
   const p = active();
   $('projPillTxt').textContent = p ? (p.kod || t('untitled')) : t('pickProject');
   $('projPill').classList.toggle('empty', !p);
@@ -443,7 +463,27 @@ $('pDel').onclick = () => {
   if (!delArmed){ $('pDel').textContent = t('confirmDelete'); delArmed = setTimeout(() => { delArmed = null; $('pDel').textContent = t('deleteProject'); }, 3000); return; }
   S.projects = S.projects.filter(q => q.id !== p.id); S.active = null; save(); renderProjects(); drawOverlay();
 };
-$('projPill').onclick = () => openSheet(true);
+$('projPill').onclick = () => { openSheet(true); if (S.mod === 'hikaye') $('storyGroup').scrollIntoView({ block: 'start' }); };
+function setMode(m){
+  S.mod = m === 'hikaye' ? 'hikaye' : 'saha'; save();
+  $('modeSaha').setAttribute('aria-pressed', String(S.mod === 'saha')); $('modeHikaye').setAttribute('aria-pressed', String(S.mod === 'hikaye'));
+  renderPill(); drawOverlay();
+}
+$('modeSaha').onclick = () => setMode('saha'); $('modeHikaye').onclick = () => setMode('hikaye');
+setMode(S.mod);
+$('findPlace').onclick = async () => {
+  const msg = $('placeMsg');
+  if (!gps){ msg.textContent = t('placeNoGps'); return; }
+  msg.textContent = t('finding');
+  try {
+    const u = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=16&lat=${gps.lat.toFixed(5)}&lon=${gps.lon.toFixed(5)}&accept-language=${LANG}`;
+    const j = await (await fetch(u, { headers: { 'Accept': 'application/json' } })).json();
+    const a = j.address || {};
+    const name = (j.name || a.neighbourhood || a.suburb || a.quarter || a.village || a.town || a.city_district || a.city || '').trim();
+    if (!name) throw 0;
+    $('yer').value = S.yer = name; save(); renderPill(); drawOverlay(); msg.textContent = t('placeFound');
+  } catch(e){ msg.textContent = t('placeFail'); }
+};
 renderProjects();
 $('boyut').addEventListener('input', () => { S.boyut = parseFloat($('boyut').value); save(); drawOverlay(); });
 document.querySelectorAll('[name=stil],[name=konum],[name=logoYer]').forEach(r => r.addEventListener('change', () => {
@@ -481,7 +521,28 @@ function stampBlocks(date, gps, id){
   if (S.dogrula && id) info.push({ t: 'ID ' + id, f: 16, b: 500 });
   return { info, proj, p };
 }
+function drawStory(x, ox, oy, W, H, date, gps){
+  const tr = LANG === 'tr', dec = v => v.toFixed(4).replace('.', tr ? ',' : '.');
+  const lines = [];
+  if (S.yer.trim()) lines.push(S.yer.trim().toLocaleUpperCase(tr ? 'tr-TR' : 'en-US'));
+  if (gps) lines.push(`${dec(Math.abs(gps.lat))}° ${t(gps.lat >= 0 ? 'N' : 'S')}; ${dec(Math.abs(gps.lon))}° ${t(gps.lon >= 0 ? 'E' : 'W')}`);
+  if (S.hTarih) lines.push(`${p2(date.getDate())}.${p2(date.getMonth()+1)}.${date.getFullYear()}  ${p2(date.getHours())}:${p2(date.getMinutes())}`);
+  if (!lines.length) return;
+  const s = Math.max(W, H) / 1000 * S.boyut, m = 26*s, f = 17*s, padX = 14*s, padY = 11*s, LH = 1.5;
+  const mono = getComputedStyle(document.documentElement).getPropertyValue('--mono');
+  x.save();
+  x.font = `400 ${f}px ${mono}`;
+  const tw = Math.min(Math.max(...lines.map(l => x.measureText(l).width)), W - 2*m - 2*padX);
+  const bw = tw + 2*padX, bh = f + (lines.length - 1) * f * LH + 2*padY;
+  const bx = S.konum === 'sol' ? ox + m : ox + W - m - bw, by = oy + H - m - bh;
+  x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 4*s;
+  x.strokeStyle = 'rgba(255,255,255,.95)'; x.lineWidth = Math.max(1, 1.8*s); x.strokeRect(bx, by, bw, bh);
+  x.fillStyle = '#fff'; x.textBaseline = 'top'; x.textAlign = 'left';
+  lines.forEach((l, i) => x.fillText(l, bx + padX, by + padY + i * f * LH - f*0.08, tw));
+  x.restore();
+}
 function drawStamp(x, ox, oy, W, H, date, gps, id){
+  if (S.mod === 'hikaye'){ drawStory(x, ox, oy, W, H, date, gps); return; }
   const { info, proj, p } = stampBlocks(date, gps, id);
   const retro = S.stil === 'retro', dz = S.duzen || 'iki';
   const s = Math.max(W, H) / 1000 * S.boyut, m = 22*s, LH = 1.3, full = W - 2*m, pp = 7*s;
@@ -652,7 +713,7 @@ function renderShot(){
   const x = c.getContext('2d'); x.drawImage(cur.src, 0, 0, W, H);
   drawStamp(x, 0, 0, W, H, cur.date, cur.gps, cur.id);
   const d = cur.date;
-  cur.name = `damga_${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}_${p2(d.getHours())}${p2(d.getMinutes())}${p2(d.getSeconds())}.jpg`;
+  cur.name = `${S.mod === 'hikaye' ? 'hikaye' : 'damga'}_${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}_${p2(d.getHours())}${p2(d.getMinutes())}${p2(d.getSeconds())}.jpg`;
   cur.blob = null;
   const mine = cur, rv = cur.rv = (cur.rv || 0) + 1; cur.hash = null;
   c.toBlob(b => {
@@ -693,7 +754,7 @@ $('again').onclick = () => { $('review').hidden = true; cur = null; startCam(); 
 $('save').onclick = async () => {
   if (!cur?.blob){ $('msg').textContent = t('preparing'); return; }
   let note = '';
-  if (S.dogrula) note = addRecord(cur) ? ' ' + t('recSaved') : ' ' + t('recFull');
+  if (S.dogrula && S.mod !== 'hikaye') note = addRecord(cur) ? ' ' + t('recSaved') : ' ' + t('recFull');
   const file = new File([cur.blob], cur.name, { type: 'image/jpeg' });
   if (navigator.canShare && navigator.canShare({ files: [file] })){
     try { await navigator.share({ files: [file] }); $('msg').textContent = t('savedShare') + note; $('msg').className = 'ok'; return; }

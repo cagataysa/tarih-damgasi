@@ -13,6 +13,7 @@
 - **Galeriden seçme:** Fotoğrafın gerçek çekim tarihini ve konumunu dosyanın içinden okur.
 - **İsim ve ünvan:** Fotoğrafı çekenin adı ve ünvanı (Türkçe/İngilizce) damgaya eklenebilir.
 - **Değişiklik kontrolü:** Her fotoğrafa benzersiz bir ID basılır, kaydedilen dosyanın parmak izi (SHA-256) telefonda tutulur. Doğrulama ekranında dosyanın değiştirilip değiştirilmediği kontrol edilir.
+- **Hikaye modu:** Ana ekrandaki SAHA | HİKAYE geçişiyle açılır; fotoğrafa yalnızca yer adı ve koordinattan oluşan sade, çerçeveli bir etiket basar.
 - **Türkçe / İngilizce:** Ana ekrandaki TR | EN düğmesiyle değişir.
 - **İnternetsiz çalışır:** İlk açılıştan sonra bağlantı olmadan da açılır.
 
@@ -36,7 +37,7 @@ A web app that stamps date, time, project, note and GPS coordinates onto site ph
 
 **▶ Open the app:** https://cagataysa.github.io/tarih-damgasi/
 
-**Features:** live viewfinder with stamp preview · GPS with accuracy · saved projects with Turkish and English names · per-project logo · photographer name and title · tamper check with a unique ID and SHA-256 fingerprint · reads capture date and location from library photos · Turkish / English · works offline.
+**Features:** live viewfinder with stamp preview · GPS with accuracy · saved projects with Turkish and English names · per-project logo · photographer name and title · tamper check with a unique ID and SHA-256 fingerprint · reads capture date and location from library photos · story mode with a clean framed place-and-coordinates label · Turkish / English · works offline.
 
 **Install on iPhone:** open the link in Safari → Share → Add to Home Screen.
 
