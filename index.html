@@ -112,6 +112,8 @@ button{cursor:pointer}
 .switch input:checked{background:var(--accent)} .switch input:checked::after{transform:translateX(20px)}
 input[type=range]{width:100%;accent-color:var(--accent)}
 .hint{font-size:13px;color:var(--muted);margin:0}
+body[data-mod="hikaye"] .site-only, body[data-mod="saha"] .story-only{display:none!important}
+body[data-mod="hikaye"] .two{grid-template-columns:1fr}
 .projlist{display:flex;flex-wrap:wrap;gap:8px}
 .pchip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--muted)}
 .pchip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
@@ -193,8 +195,8 @@ input[type=range]{width:100%;accent-color:var(--accent)}
   <div class="grab"></div>
   <div class="form">
     <div class="sheet-head"><h2 data-i18n="settingsTitle">Damga ayarları</h2><button class="btn" id="closeSheet" type="button" data-i18n="done">Tamam</button></div>
-    <div class="field"><span class="lbl" data-i18n="project">Proje</span><div class="projlist" id="projList"></div></div>
-    <div class="projedit" id="projEdit" hidden>
+    <div class="field site-only"><span class="lbl" data-i18n="project">Proje</span><div class="projlist" id="projList"></div></div>
+    <div class="projedit site-only" id="projEdit" hidden>
       <label class="field"><span class="lbl" data-i18n="shortName">Kısa ad (damgada görünür)</span><input type="text" id="pKod" maxlength="40" autocomplete="off" data-i18n-ph="shortNamePh"></label>
       <label class="field"><span class="lbl" data-i18n="fullName">İşin tam adı</span><input type="text" id="pAd" maxlength="120" autocomplete="off" data-i18n-ph="optional"></label>
       <label class="field"><span class="lbl" data-i18n="fullNameEn">İşin tam adı (İngilizce)</span><input type="text" id="pAdEn" maxlength="120" autocomplete="off" data-i18n-ph="optional">
@@ -210,34 +212,34 @@ input[type=range]{width:100%;accent-color:var(--accent)}
       </div>
       <button class="btn small danger" id="pDel" type="button" data-i18n="deleteProject">Projeyi sil</button>
     </div>
-    <label class="switch"><span><b data-i18n="showFull">İşin tam adını yaz</b><br><span class="hint" data-i18n="showFullHint">Kısa adın altına ayrı satır olarak</span></span><input type="checkbox" id="tamAd"></label>
-    <label class="field"><span class="lbl" data-i18n="note">Not</span><input type="text" id="not" data-i18n-ph="notePh" maxlength="80" autocomplete="off"></label>
-    <label class="switch"><span><b data-i18n="gpsCoord">GPS koordinatı</b><br><span class="hint" data-i18n="gpsHint">Enlem ve boylamı damgaya ekler</span></span><input type="checkbox" id="gps" checked></label>
-    <div class="group">
+    <label class="switch site-only"><span><b data-i18n="showFull">İşin tam adını yaz</b><br><span class="hint" data-i18n="showFullHint">Kısa adın altına ayrı satır olarak</span></span><input type="checkbox" id="tamAd"></label>
+    <label class="field site-only"><span class="lbl" data-i18n="note">Not</span><input type="text" id="not" data-i18n-ph="notePh" maxlength="80" autocomplete="off"></label>
+    <label class="switch site-only"><span><b data-i18n="gpsCoord">GPS koordinatı</b><br><span class="hint" data-i18n="gpsHint">Enlem ve boylamı damgaya ekler</span></span><input type="checkbox" id="gps" checked></label>
+    <div class="group site-only">
       <label class="switch"><span><b data-i18n="personOn">İsim ve ünvanı yaz</b><br><span class="hint" data-i18n="personHint"></span></span><input type="checkbox" id="kisiAcik"></label>
       <label class="field"><span class="lbl" data-i18n="personName">Ad Soyad</span><input type="text" id="kAd" maxlength="60" autocomplete="name"></label>
       <label class="field"><span class="lbl" data-i18n="titleTr">Ünvan (Türkçe)</span><input type="text" id="kUnvan" maxlength="60" autocomplete="off" data-i18n-ph="titleTrPh"></label>
       <label class="field"><span class="lbl" data-i18n="titleEn">Ünvan (İngilizce)</span><input type="text" id="kUnvanEn" maxlength="60" autocomplete="off" data-i18n-ph="titleEnPh"></label>
     </div>
-    <div class="group" id="storyGroup">
+    <div class="group story-only" id="storyGroup">
       <div><b data-i18n="storyTitle">Hikaye modu</b><br><span class="hint" data-i18n="storyHint"></span></div>
       <label class="field"><span class="lbl" data-i18n="place">Yer adı</span><input type="text" id="yer" maxlength="40" autocomplete="off" data-i18n-ph="placePh"></label>
       <div class="logo-row"><button class="btn small" id="findPlace" type="button" data-i18n="findPlace">Konumdan bul</button><span class="hint" id="placeMsg"></span></div>
       <label class="switch"><span><b data-i18n="storyDate">Tarihi de yaz</b><br><span class="hint" data-i18n="storyDateHint"></span></span><input type="checkbox" id="hTarih"></label>
     </div>
-    <div class="group">
+    <div class="group site-only">
       <label class="switch"><span><b data-i18n="verifyOn">Doğrulama kodu</b><br><span class="hint" data-i18n="verifyHint"></span></span><input type="checkbox" id="dogrula" checked></label>
       <button class="btn" id="openVerify" type="button" data-i18n="verifyOpen">Fotoğraf doğrula</button>
     </div>
     <div class="two">
-      <div class="field"><span class="lbl" data-i18n="style">Stil</span>
+      <div class="field site-only"><span class="lbl" data-i18n="style">Stil</span>
         <div class="seg"><label><input type="radio" name="stil" id="stil-serit" value="serit" checked><span data-i18n="styleBand">Şerit</span></label><label><input type="radio" name="stil" id="stil-retro" value="retro"><span data-i18n="styleRetro">Retro</span></label></div>
       </div>
-      <div class="field"><span class="lbl" data-i18n="dateCorner">Tarih köşesi</span>
+      <div class="field"><span class="lbl"><span class="site-only" data-i18n="dateCorner">Tarih köşesi</span><span class="story-only" data-i18n="labelCorner">Etiket köşesi</span></span>
         <div class="seg"><label><input type="radio" name="konum" id="konum-sol" value="sol"><span data-i18n="left">Sol</span></label><label><input type="radio" name="konum" id="konum-sag" value="sag" checked><span data-i18n="right">Sağ</span></label></div>
       </div>
     </div>
-    <div class="field"><span class="lbl" data-i18n="logoPos">Logo yeri</span>
+    <div class="field site-only"><span class="lbl" data-i18n="logoPos">Logo yeri</span>
       <div class="seg"><label><input type="radio" name="logoYer" id="logoyer-solust" value="solust"><span data-i18n="topLeft">Sol üst</span></label><label><input type="radio" name="logoYer" id="logoyer-sagust" value="sagust" checked><span data-i18n="topRight">Sağ üst</span></label></div>
     </div>
     <label class="field"><span class="lbl" data-i18n="textSize">Yazı boyutu</span><input type="range" id="boyut" min="0.6" max="1.8" step="0.1" value="1"></label>
@@ -298,7 +300,7 @@ const I18N = {
     deleteProject:'Projeyi sil', confirmDelete:'Emin misin? Tekrar dokun', none:'Yok', newProject:'+ Yeni proje', untitled:'Adsız proje',
     showFull:'İşin tam adını yaz', showFullHint:'Kısa adın altına ayrı satır olarak', note:'Not', notePh:'ör. Km 2+450 boru döşeme',
     gpsCoord:'GPS koordinatı', gpsHint:'Enlem ve boylamı damgaya ekler', style:'Stil', styleBand:'Şerit', styleRetro:'Retro',
-    dateCorner:'Tarih köşesi', left:'Sol', right:'Sağ', logoPos:'Logo yeri', topLeft:'Sol üst', topRight:'Sağ üst', textSize:'Yazı boyutu',
+    dateCorner:'Tarih köşesi', labelCorner:'Etiket köşesi', left:'Sol', right:'Sağ', logoPos:'Logo yeri', topLeft:'Sol üst', topRight:'Sağ üst', textSize:'Yazı boyutu',
     footHint:'Ayarlar bu telefonda saklanır. Kaydet, paylaşım menüsünü açar: “Görüntüyü Kaydet”i seç.',
     gpsOff:'GPS kapalı', gpsWait:'Konum aranıyor…', gpsDenied:'Konum izni yok', gpsFail:'Konum alınamadı', gpsNone:'GPS yok',
     camNoSupport:'Bu tarayıcı canlı kamerayı desteklemiyor. Soldaki düğmeyle fotoğraf seçebilirsin.',
@@ -334,7 +336,7 @@ const I18N = {
     deleteProject:'Delete project', confirmDelete:'Sure? Tap again', none:'None', newProject:'+ New project', untitled:'Untitled project',
     showFull:'Show full project name', showFullHint:'On its own line under the short name', note:'Note', notePh:'e.g. Km 2+450 pipe laying',
     gpsCoord:'GPS coordinates', gpsHint:'Adds latitude and longitude to the stamp', style:'Style', styleBand:'Band', styleRetro:'Retro',
-    dateCorner:'Date corner', left:'Left', right:'Right', logoPos:'Logo position', topLeft:'Top left', topRight:'Top right', textSize:'Text size',
+    dateCorner:'Date corner', labelCorner:'Label corner', left:'Left', right:'Right', logoPos:'Logo position', topLeft:'Top left', topRight:'Top right', textSize:'Text size',
     footHint:'Settings are kept on this phone. Save opens the share sheet: choose “Save Image”.',
     gpsOff:'GPS off', gpsWait:'Finding location…', gpsDenied:'No location permission', gpsFail:'Location unavailable', gpsNone:'No GPS',
     camNoSupport:'This browser does not support the live camera. Use the button on the left to choose a photo.',
@@ -463,14 +465,14 @@ $('pDel').onclick = () => {
   if (!delArmed){ $('pDel').textContent = t('confirmDelete'); delArmed = setTimeout(() => { delArmed = null; $('pDel').textContent = t('deleteProject'); }, 3000); return; }
   S.projects = S.projects.filter(q => q.id !== p.id); S.active = null; save(); renderProjects(); drawOverlay();
 };
-$('projPill').onclick = () => { openSheet(true); if (S.mod === 'hikaye') $('storyGroup').scrollIntoView({ block: 'start' }); };
+$('projPill').onclick = () => openSheet(true);
 function setMode(m){
-  S.mod = m === 'hikaye' ? 'hikaye' : 'saha'; save();
+  S.mod = m === 'hikaye' ? 'hikaye' : 'saha'; save(); document.body.dataset.mod = S.mod;
   $('modeSaha').setAttribute('aria-pressed', String(S.mod === 'saha')); $('modeHikaye').setAttribute('aria-pressed', String(S.mod === 'hikaye'));
+  if (S.mod === 'hikaye') startGps(); else if (!S.gps) stopGps();      // hikaye modunda konum her zaman gerekli
   renderPill(); drawOverlay();
 }
 $('modeSaha').onclick = () => setMode('saha'); $('modeHikaye').onclick = () => setMode('hikaye');
-setMode(S.mod);
 $('findPlace').onclick = async () => {
   const msg = $('placeMsg');
   if (!gps){ msg.textContent = t('placeNoGps'); return; }
@@ -488,7 +490,7 @@ renderProjects();
 $('boyut').addEventListener('input', () => { S.boyut = parseFloat($('boyut').value); save(); drawOverlay(); });
 document.querySelectorAll('[name=stil],[name=konum],[name=logoYer]').forEach(r => r.addEventListener('change', () => {
   S[r.name] = r.value; save(); drawOverlay(); }));
-$('gps').addEventListener('change', () => { S.gps = $('gps').checked; save(); S.gps ? startGps() : stopGps(); drawOverlay(); });
+$('gps').addEventListener('change', () => { S.gps = $('gps').checked; save(); (S.gps || S.mod === 'hikaye') ? startGps() : stopGps(); drawOverlay(); });
 
 const openSheet = o => { $('sheet').hidden = !o; $('sheetBg').hidden = !o; };
 $('settingsBtn').onclick = () => openSheet(true);
@@ -885,7 +887,8 @@ $('langBtn').onclick = () => {
   if (!$('review').hidden && cur){ renderShot(); }
 };
 
-if (S.gps) startGps();
+setMode(S.mod);
+if (S.gps || S.mod === 'hikaye') startGps();
 startCam();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
